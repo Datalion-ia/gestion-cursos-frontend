@@ -1,0 +1,28 @@
+<div class="course-list">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h3 class="card-title mb-3">Lista de Cursos</h3>
+
+      <div *ngIf="cursos.length === 0" class="alert alert-info">
+        No hay cursos registrados aún.
+      </div>
+
+      <div class="curso-card" *ngFor="let curso of cursos">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h5>{{ curso.nombre }}</h5>
+            <p class="mb-1"><strong>Docente:</strong> {{ curso.docente }}</p>
+            <p class="mb-1"><strong>ID:</strong> {{ curso.id }}</p>
+            <p [ngClass]="curso.activo ? 'estado-activo' : 'estado-inactivo'">
+              Estado: {{ curso.activo ? 'Activo' : 'Inactivo' }}
+            </p>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary mt-2" (click)="cambiarEstado(curso)">
+          Cambiar estado
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
